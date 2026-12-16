@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  --color-brown-deep: #211711;
+  --color-brown-darkest: #140e0a;
+  --color-brown-mid: #49362b;
+  --color-brown-text: #79543f;
+  --color-rose-burnt: #c9a79a;
+  --color-rose-burnt-hover: #be9a8c;
+  --color-nude: #dcc6b9;
+  --color-off-white: #faf6ef;
+  --color-off-white-hover: #f2ece2;
+  --color-white: #ffffff;
+  --color-gold-star: #f5b83d;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-brown-deep);
+    color: var(--color-white);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-brown-deep);
+    color: var(--color-white);
+    overflow-x: clip;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-nude);
+    outline-offset: 2px;
+  }
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
+/* Fundo fotográfico editorial com tonalidade quente e profundidade suave */
+.biolink-bg-photo {
+  filter: sepia(0.32) saturate(0.72) brightness(0.84) contrast(1.02) blur(2.5px);
+  transform: scale(1.05);
+}
+
+/* Camada de escurecimento progressivo vertical contínua */
+.biolink-bg-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(36, 23, 16, 0.30) 0%,
+    rgba(36, 23, 16, 0.42) 30%,
+    rgba(29, 19, 13, 0.60) 55%,
+    rgba(24, 16, 11, 0.83) 78%,
+    rgba(20, 14, 10, 0.98) 100%
+  );
+}
+
+/* Fundo editorial das páginas internas */
+.internal-page-bg {
+  background: linear-gradient(
+    180deg,
+    #2c1e16 0%,
+    #211711 42%,
+    #18100b 100%
+  );
+}
+
+/* Carrosséis nativos sem barra de rolagem visível */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
